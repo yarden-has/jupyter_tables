@@ -4,7 +4,7 @@ Visual Markdown table editor with LaTeX quick-insert helpers, live MathJax previ
 
 Edits are saved directly as standard Markdown pipe tables inside the `.ipynb` file — **no extra data files** and **no extension required for readers/graders** opening the notebook later.
 
-![jupyter_tables workflow demo](docs/images/demo-workflow.gif)
+![jupyter_tables workflow demo](https://raw.githubusercontent.com/yarden-has/jupyter_tables/main/docs/images/demo-workflow.gif)
 
 ---
 
@@ -28,24 +28,26 @@ Edits are saved directly as standard Markdown pipe tables inside the `.ipynb` fi
 
 ## Installation
 
-### Option A: Install the prebuilt wheel (recommended for end users — no Node.js required)
+### Install from PyPI (recommended)
 
-Download `jupyter_tables-0.2.0-py3-none-any.whl` from `dist/` (or releases) and install with `pip`:
+```bash
+pip install jupyter-tables
+```
+
+*(Installing as `pip install jupyter_tables` also works identically; no Node.js required.)*
+
+### Alternative: Install from a local wheel or from source
+
+**From a local `.whl` file:**
 
 ```bash
 pip install path/to/jupyter_tables-0.2.0-py3-none-any.whl
 ```
 
-If you are inside the cloned repository after building the wheel:
+**From source** (requires Node.js `>= 20` and Python `>= 3.9`):
 
 ```bash
-pip install --force-reinstall dist/jupyter_tables-0.2.0-py3-none-any.whl
-```
-
-### Option B: Install from source (requires Node.js `>= 18` and Python `>= 3.9`)
-
-```bash
-git clone <repo-url>
+git clone https://github.com/yarden-has/jupyter_tables.git
 cd jupyter_tables
 npm install
 npm run build
@@ -86,13 +88,13 @@ You can launch the editor from any notebook in three ways:
 
 If the active cell already contains a Markdown table (or is an empty Markdown cell), saving updates that cell in place. Otherwise, saving inserts a new Markdown cell right below the active cell.
 
-![Notebook toolbar button and Edit Table overlay](docs/images/toolbar-and-overlay.png)
+![Notebook toolbar button and Edit Table overlay](https://raw.githubusercontent.com/yarden-has/jupyter_tables/main/docs/images/toolbar-and-overlay.png)
 
 ### 2. Editing Cells, LaTeX Quick-Inserts, and Live Preview
 
 Use the LaTeX bar to insert snippets at the cursor position of the focused cell. If the cursor is outside math delimiters, snippets are wrapped in `$...$` automatically (for example, clicking **`Val ± Err`** inserts `$\pm{}$`).
 
-![Visual Markdown Table Editor with LaTeX quick-insert bar and live MathJax preview](docs/images/editor-modal-ltr.png)
+![Visual Markdown Table Editor with LaTeX quick-insert bar and live MathJax preview](https://raw.githubusercontent.com/yarden-has/jupyter_tables/main/docs/images/editor-modal-ltr.png)
 
 Available quick-insert buttons:
 
@@ -111,7 +113,7 @@ Available quick-insert buttons:
 
 When a table contains RTL characters (or `<div dir="rtl">`), the editor automatically enables **`Direction: RTL`**. Each grid cell picks its editing direction smartly (`dir="rtl"` for Hebrew/Arabic text, `dir="ltr"` for `$...$` math and numbers) so mixed-direction typing stays predictable, and toggling **`Direction: RTL` / `Direction: LTR`** wraps or unwraps `<div dir="rtl">` when saving.
 
-![RTL Hebrew and LaTeX table editing with live RTL preview](docs/images/editor-modal-rtl-latex.png)
+![RTL Hebrew and LaTeX table editing with live RTL preview](https://raw.githubusercontent.com/yarden-has/jupyter_tables/main/docs/images/editor-modal-rtl-latex.png)
 
 ### 4. Keyboard Shortcuts & Spreadsheet Paste
 

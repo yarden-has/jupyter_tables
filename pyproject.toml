@@ -7,7 +7,18 @@ name = "jupyter_tables"
 version = "0.2.0"
 description = "Visual Markdown table editor with LaTeX quick-insert helpers and RTL support for JupyterLab 4 and Notebook 7"
 readme = "README.md"
-license = { text = "BSD-3-Clause" }
+license = { file = "LICENSE" }
+authors = [{ name = "Yarden Hasenfrats" }]
+keywords = [
+    "jupyter",
+    "jupyterlab",
+    "jupyterlab-extension",
+    "notebook",
+    "markdown",
+    "tables",
+    "latex",
+    "rtl",
+]
 requires-python = ">=3.9"
 classifiers = [
     "Framework :: Jupyter",
@@ -20,6 +31,11 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yarden-has/jupyter_tables"
+Repository = "https://github.com/yarden-has/jupyter_tables"
+Issues = "https://github.com/yarden-has/jupyter_tables/issues"
 
 [tool.hatch.build]
 artifacts = [
