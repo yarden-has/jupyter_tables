@@ -221,6 +221,7 @@ export class TableEditorModalWidget
   }
 
   protected onAfterAttach(): void {
+    this._schedulePreview();
     // Focus first editable cell when dialog opens.
     window.requestAnimationFrame(() => {
       const firstInput =
@@ -794,6 +795,11 @@ export class TableEditorModalWidget
           data: { 'text/markdown': previewMd }
         });
         await this._previewRenderer.renderModel(model);
+        if (this._rendermime.latexTypesetter) {
+          await Promise.resolve(
+            this._rendermime.latexTypesetter.typeset(this._previewRenderer.node)
+          );
+        }
         this._previewHost.dir = this._isRtl ? 'rtl' : 'ltr';
         return;
       } catch {
