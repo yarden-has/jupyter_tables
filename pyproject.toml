@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.5.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyter_tables"
+version = "0.2.0"
+description = "Visual Markdown table editor with LaTeX quick-insert helpers and RTL support for JupyterLab 4 and Notebook 7"
+readme = "README.md"
+license = { text = "BSD-3-Clause" }
+requires-python = ">=3.9"
+classifiers = [
+    "Framework :: Jupyter",
+    "Framework :: Jupyter :: JupyterLab",
+    "Framework :: Jupyter :: JupyterLab :: 4",
+    "Framework :: Jupyter :: JupyterLab :: Extensions",
+    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[tool.hatch.build]
+artifacts = [
+    "jupyter_tables/labextension",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["jupyter_tables"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"jupyter_tables/labextension" = "share/jupyter/labextensions/jupyter_tables"
+"install.json" = "share/jupyter/labextensions/jupyter_tables/install.json"
